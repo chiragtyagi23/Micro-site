@@ -82,25 +82,42 @@ export function FloorPlans() {
             id={tab.id}
             aria-hidden={active !== tab.id}
           >
-            <div>
-              <table className="fp-table">
-                <thead>
-                  <tr>
-                    {panel.columns.map((col) => (
-                      <th key={col}>{col}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {panel.rows.map((row, ri) => (
-                    <tr key={ri}>
-                      {row.map((cell, ci) => (
-                        <td key={ci}>{cell}</td>
+            <div className="fp-specs">
+              <div className="fp-table-wrap fp-table-wrap--desktop">
+                <table className="fp-table">
+                  <thead>
+                    <tr>
+                      {panel.columns.map((col) => (
+                        <th key={col}>{col}</th>
                       ))}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {panel.rows.map((row, ri) => (
+                      <tr key={ri}>
+                        {row.map((cell, ci) => (
+                          <td key={ci}>{cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <ul className="fp-cards" aria-label="Unit configurations">
+                {panel.rows.map((row, ri) => (
+                  <li key={ri} className="fp-card">
+                    <div className="fp-card__title">{row[0]}</div>
+                    {panel.columns.slice(1).map((col, ci) => (
+                      <div key={col} className="fp-card__row">
+                        <span className="fp-card__k">{col}</span>
+                        <span className="fp-card__v">{row[ci + 1] ?? '—'}</span>
+                      </div>
+                    ))}
+                  </li>
+                ))}
+              </ul>
+
               <div className="fp-price-block">
                 <div className="fp-price-label">{panel.priceLabel}</div>
                 <div className="fp-price-tag">{panel.price}</div>
