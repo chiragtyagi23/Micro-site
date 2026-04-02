@@ -9,7 +9,7 @@ import { Gallery } from './components/Gallery'
 // import { Highlights } from './components/Highlights'
 // import { Benefits } from './components/Benefits'
 // import { Enquiry } from './components/Enquiry'
-// import { SiteFooter } from './components/SiteFooter'
+import { SiteFooter } from './components/SiteFooter'
 
 function App() {
   return (
