@@ -1,0 +1,38 @@
+{
+  "sectionLabel": "Benefits",
+  "title": { "before": "Why Invest in ", "italic": "Magnum Group", "after": "" },
+  "items": [
+    {
+      "num": "01",
+      "title": "Zero Brokerage, Direct Developer",
+      "text": "Buy directly from Magnum Group and save the typical 1–2% brokerage on a premium unit."
+    },
+    {
+      "num": "02",
+      "title": "Flexible Payment Plans",
+      "text": "Construction-linked, subvention, and flexi-pay options available with leading banks at competitive rates."
+    },
+    {
+      "num": "03",
+      "title": "High Appreciation Zone",
+      "text": "Kharghar has seen 22–28% capital appreciation in the past 3 years driven by the upcoming NMIA airport."
+    },
+    {
+      "num": "04",
+      "title": "30-Year Trusted Developer",
+      "text": "Magnum Group has delivered 25+ projects totalling 20 million sq.ft. across Mumbai and Navi Mumbai."
+    },
+    {
+      "num": "05",
+      "title": "MahaRERA Registered & Compliant",
+      "text": "Full RERA compliance with transparent disclosures, escrow accounts, and on-time delivery commitment."
+    }
+  ],
+  "visualArt": "30",
+  "stats": [
+    { "value": "25+", "label": "Projects Delivered" },
+    { "value": "20M", "label": "Sq.ft. Completed" },
+    { "value": "28%", "label": "Area Appreciation" },
+    { "value": "4.8★", "label": "Google Rating" }
+  ]
+}

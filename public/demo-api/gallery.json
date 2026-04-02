@@ -1,0 +1,46 @@
+{
+  "sectionLabel": "Project Images",
+  "title": { "before": "A Glimpse of ", "italic": "Magnum Group", "after": "" },
+  "cells": [
+    {
+      "background": "#DDD5C5",
+      "art": "☽",
+      "artSize": "9rem",
+      "artOpacity": 0.15,
+      "tag": "Exterior Render",
+      "feature": true
+    },
+    {
+      "background": "#E5DDD0",
+      "art": "◇",
+      "artSize": "4rem",
+      "artOpacity": 0.15,
+      "tag": "Living Area",
+      "feature": false
+    },
+    {
+      "background": "#D8D0C2",
+      "art": "≋",
+      "artSize": "4rem",
+      "artOpacity": 0.15,
+      "tag": "Pool Deck",
+      "feature": false
+    },
+    {
+      "background": "#E0D8CB",
+      "art": "⊹",
+      "artSize": "4rem",
+      "artOpacity": 0.15,
+      "tag": "Master Bedroom",
+      "feature": false
+    },
+    {
+      "background": "#D5CEC1",
+      "art": "◻",
+      "artSize": "4rem",
+      "artOpacity": 0.15,
+      "tag": "Grand Lobby",
+      "feature": false
+    }
+  ]
+}
