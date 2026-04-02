@@ -19,12 +19,12 @@ function App() {
       <MarqueeStrip />
       <Overview />
       <Gallery />
-      <FloorPlans />
-      <LocationMap />
-      <Amenities />
-      <Highlights />
-      <Benefits />
-      <Enquiry />
+      {/* <FloorPlans /> */}
+      {/* <LocationMap /> */}
+      {/* <Amenities /> */}
+      {/* <Highlights /> */}
+      {/* <Benefits /> */}
+      {/* <Enquiry /> */}
       <SiteFooter />
     </>
   )
