@@ -1,7 +1,7 @@
 {
   "logo": {
-    "textMain": "Magnum",
-    "textSecondary": "Group"
+    "textMain": "Project",
+    "textSecondary": "Name"
   },
   "menuItems": [
     { "label": "OVERVIEW", "link": "#overview" },

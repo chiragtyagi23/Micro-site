@@ -1,7 +1,13 @@
 {
+  "backgroundImages": [
+    {
+      "src": "/banners/publicdomainpictures-architecture-219807_1920.jpg",
+      "alt": "Modern high-rise architecture against the sky"
+    }
+  ],
   "eyebrow": "New Launch · Sector 18, Kharghar",
-  "titleLine1": "Magnum",
-  "titleLine2Italic": "Group",
+  "titleLine1": "Project",
+  "titleLine2Italic": "Name",
   "locationLine": "Sector 18, Kharghar, Navi Mumbai — 410 210",
   "metaCells": [
     { "value": "3–5", "label": "BHK Config" },
@@ -12,9 +18,5 @@
   "primaryCta": { "label": "Book Site Visit", "targetSectionId": "enquiry" },
   "secondaryCta": { "label": "View Floor Plans", "targetSectionId": "residences" },
   "badge": "Ready Dec 2027",
-  "mainVisual": { "art": "M", "fontSize": "14rem", "opacity": 0.08 },
-  "subVisuals": [
-    { "art": "∞", "fontSize": "4rem", "opacity": 0.1, "caption": "Infinity Pool" },
-    { "art": "◎", "fontSize": "4rem", "opacity": 0.1, "caption": "Sky Lounge" }
-  ]
+  "mainVisual": { "art": "P", "fontSize": "14rem", "opacity": 0.08 }
 }

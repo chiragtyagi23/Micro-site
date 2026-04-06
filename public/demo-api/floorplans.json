@@ -1,6 +1,7 @@
 {
   "sectionLabel": "Size & Floor Plans",
   "title": { "before": "Choose Your ", "italic": "Residence", "after": "" },
+  "blueprintImage": "/blueprints/cocoparisienne-blueprint-354233.jpg",
   "defaultTabId": "bhk3",
   "tabs": [
     { "id": "bhk3", "label": "3 BHK" },

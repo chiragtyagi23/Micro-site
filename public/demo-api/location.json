@@ -9,7 +9,7 @@
     { "top": "65%", "left": "62%", "line1": "Seawoods Grand", "line2": "Central Mall" },
     { "top": "78%", "left": "35%", "line1": "CBD Belapur", "line2": "Business Hub" }
   ],
-  "pinLabel": "Magnum Group",
+  "pinLabel": "Project Name",
   "distances": [
     { "label": "Railway Station", "value": "5 min" },
     { "label": "Seawoods Mall", "value": "12 min" },

@@ -1,10 +1,10 @@
 {
   "sectionLabel": "Project Overview",
   "title": { "before": "Everything You Need to ", "italic": "Know", "after": "" },
-  "body": "A landmark 36-floor luxury residential tower by Magnum Group — redefining skyline living in Navi Mumbai with bay-facing residences, world-class amenities, and 30+ years of developer legacy.",
+  "body": "A landmark 36-floor luxury residential tower by Project Name — redefining skyline living in Navi Mumbai with bay-facing residences, world-class amenities, and 30+ years of developer legacy.",
   "facts": [
-    { "key": "Project Name", "value": "Magnum Group Residences" },
-    { "key": "Developer", "value": "Magnum Group" },
+    { "key": "Project Name", "value": "Project Name Residences" },
+    { "key": "Developer", "value": "Project Name" },
     { "key": "Location", "value": "Sector 18, Kharghar, Navi Mumbai" },
     { "key": "BHK Type", "value": "3, 4 & 5 BHK" },
     { "key": "Carpet Area Range", "value": "950 – 3,800 Sq.ft." },

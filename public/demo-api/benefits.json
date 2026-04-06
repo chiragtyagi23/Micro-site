@@ -1,11 +1,21 @@
 {
   "sectionLabel": "Benefits",
-  "title": { "before": "Why Invest in ", "italic": "Magnum Group", "after": "" },
+  "title": { "before": "Why Invest in ", "italic": "Project Name", "after": "" },
+  "backgroundImages": [
+    {
+      "src": "/benefits/weinx1-wall-4503091.jpg",
+      "alt": "Textured wall detail in warm neutral tones"
+    },
+    {
+      "src": "/benefits/wal_172619-skyscrapers-9596809.jpg",
+      "alt": "Skyscrapers and urban skyline at dusk"
+    }
+  ],
   "items": [
     {
       "num": "01",
       "title": "Zero Brokerage, Direct Developer",
-      "text": "Buy directly from Magnum Group and save the typical 1–2% brokerage on a premium unit."
+      "text": "Buy directly from Project Name and save the typical 1–2% brokerage on a premium unit."
     },
     {
       "num": "02",
@@ -20,7 +30,7 @@
     {
       "num": "04",
       "title": "30-Year Trusted Developer",
-      "text": "Magnum Group has delivered 25+ projects totalling 20 million sq.ft. across Mumbai and Navi Mumbai."
+      "text": "Project Name has delivered 25+ projects totalling 20 million sq.ft. across Mumbai and Navi Mumbai."
     },
     {
       "num": "05",
@@ -28,7 +38,6 @@
       "text": "Full RERA compliance with transparent disclosures, escrow accounts, and on-time delivery commitment."
     }
   ],
-  "visualArt": "30",
   "stats": [
     { "value": "25+", "label": "Projects Delivered" },
     { "value": "20M", "label": "Sq.ft. Completed" },

@@ -1,4 +1,5 @@
 import { useSiteSection } from '../lib/siteApi'
+import { Reveal } from './Reveal'
 
 type FooterPayload = {
   brand: { before: string; accent: string }
@@ -13,30 +14,36 @@ export function SiteFooter() {
 
   if (error) {
     return (
-      <footer>
-        <div className="site-api-error">Footer: {error}</div>
+      <footer className="bg-dark">
+        <div className="bg-red-50 px-6 py-3 text-center text-xs text-red-800">Footer: {error}</div>
       </footer>
     )
   }
 
   if (!data) {
-    return <footer style={{ minHeight: 80 }} aria-busy="true" />
+    return <footer className="min-h-20 bg-dark" aria-busy="true" />
   }
 
   return (
-    <footer>
-      <div className="ft-row">
-        <div className="ft-brand">
-          {data.brand.before}
-          <span>{data.brand.accent}</span>
-        </div>
-        <div className="ft-copy">{data.copyright}</div>
-        <div className="ft-rera">
-          {data.reraLine1}
-          <strong>{data.reraNumber}</strong>
-          <br />
-          {data.reraLine2}
-        </div>
+    <footer className="border-t border-white/[0.05] bg-dark px-6 py-10 min-[961px]:px-10 min-[961px]:py-10">
+      <div className="flex flex-col items-center justify-between gap-4 min-[961px]:flex-row min-[961px]:text-left">
+        <Reveal effect="left" delay={0} className="min-w-0 shrink">
+          <div className="text-center font-display text-base font-normal text-sand min-[961px]:text-left">
+            {data.brand.before}
+            <span className="text-bl">{data.brand.accent}</span>
+          </div>
+        </Reveal>
+        <Reveal effect="up" delay={80} className="min-w-0 shrink">
+          <div className="text-center text-[0.68rem] leading-normal text-[#d8d0c6] min-[961px]:text-left">{data.copyright}</div>
+        </Reveal>
+        <Reveal effect="right" delay={140} className="min-w-0 shrink">
+          <div className="text-center text-[0.68rem] leading-snug text-[#cec4b8] min-[961px]:text-right">
+            {data.reraLine1}
+            <strong className="text-bl">{data.reraNumber}</strong>
+            <br />
+            {data.reraLine2}
+          </div>
+        </Reveal>
       </div>
     </footer>
   )
