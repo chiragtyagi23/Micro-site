@@ -278,13 +278,15 @@
     );
   }
 
-  .hero-bg-slider::after {
+  /* Gradient sits on the image stack only (see `.hero-slide-stack::after`), not over slider arrows/dots. */
+
+  .hero--no-photo::after {
     content: '';
-    @apply pointer-events-none absolute inset-0 z-[2];
+    @apply pointer-events-none absolute inset-0 z-[1];
     background: var(--hero-overlay-gradient);
   }
 
-  .hero--no-photo::after {
+  .hero .hero-slide-stack::after {
     content: '';
     @apply pointer-events-none absolute inset-0 z-[1];
     background: var(--hero-overlay-gradient);

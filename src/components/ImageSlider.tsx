@@ -14,6 +14,8 @@ type ImageSliderProps = {
   autoPlay?: boolean
   intervalMs?: number
   className?: string
+  /** Extra classes on the slide stack (images only). Used by hero so a gradient `::after` sits above photos but below arrows. */
+  slideStackClassName?: string
   imgClassName?: string
   pauseOnHover?: boolean
   ariaLabel?: string
@@ -32,6 +34,7 @@ export function ImageSlider({
   autoPlay = false,
   intervalMs = 5000,
   className = '',
+  slideStackClassName = '',
   imgClassName = '',
   pauseOnHover = true,
   ariaLabel = 'Image carousel',
@@ -88,7 +91,10 @@ export function ImageSlider({
       onMouseEnter={pauseOnHover && autoplayActive ? () => setPaused(true) : undefined}
       onMouseLeave={pauseOnHover && autoplayActive ? () => setPaused(false) : undefined}
     >
-      <div className="absolute inset-0" aria-live={autoPlay ? 'polite' : 'off'}>
+      <div
+        className={cn('absolute inset-0', slideStackClassName)}
+        aria-live={autoPlay ? 'polite' : 'off'}
+      >
         {slides.map((slide, i) => (
           <img
             key={slide.src}
@@ -111,7 +117,7 @@ export function ImageSlider({
         <>
           <button
             type="button"
-            className="absolute top-1/2 left-2 z-[4] flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-0 bg-dark/55 text-sand transition-[background,transform] hover:bg-dark/82 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sand"
+            className="absolute top-1/2 left-2 z-[4] flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-0 bg-dark/55 text-sand transition-[background,transform] hover:bg-dark/82 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sand max-[960px]:top-auto max-[960px]:bottom-12 max-[960px]:translate-y-0 min-[961px]:bottom-auto"
             aria-controls={rootId}
             aria-label="Previous image"
             onClick={() => go(-1)}
@@ -122,7 +128,7 @@ export function ImageSlider({
           </button>
           <button
             type="button"
-            className="absolute top-1/2 right-2 z-[4] flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-0 bg-dark/55 text-sand transition-[background,transform] hover:bg-dark/82 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sand"
+            className="absolute top-1/2 right-2 z-[4] flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-0 bg-dark/55 text-sand transition-[background,transform] hover:bg-dark/82 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sand max-[960px]:top-auto max-[960px]:bottom-12 max-[960px]:translate-y-0 min-[961px]:bottom-auto"
             aria-controls={rootId}
             aria-label="Next image"
             onClick={() => go(1)}
@@ -136,7 +142,7 @@ export function ImageSlider({
 
       {showDots && !single ? (
         <div
-          className="slider-dots absolute bottom-4 left-1/2 z-[4] flex -translate-x-1/2 items-center gap-3"
+          className="slider-dots absolute bottom-3 left-1/2 z-[4] flex -translate-x-1/2 items-center gap-3 min-[961px]:bottom-4"
           role="tablist"
           aria-label="Slide markers"
         >

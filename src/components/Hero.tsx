@@ -62,16 +62,17 @@ export function Hero({ entranceReady = true }: HeroProps) {
       )}
     >
       {hasBg ? (
-        <div className="hero-bg-slider absolute inset-0 z-0 overflow-hidden" aria-hidden={true}>
+        <div className="hero-bg-slider absolute inset-0 z-[1] overflow-hidden">
           <ImageSlider
-            className="z-0 [&_.slider-dots]:z-[3]"
+            className="z-0 [&>button]:z-[5] [&>button]:shadow-lg [&>button]:ring-1 [&>button]:ring-white/25 [&_.slider-dots]:z-[5]"
+            slideStackClassName="hero-slide-stack"
             slides={bgSlides}
             fit="cover"
-            showArrows={false}
+            showArrows={bgSlides.length > 1}
             showDots={bgSlides.length > 1}
             autoPlay={bgSlides.length > 1}
             intervalMs={5000}
-            ariaLabel="Hero background"
+            ariaLabel="Hero banner images"
             pauseOnHover
           />
         </div>
@@ -79,7 +80,7 @@ export function Hero({ entranceReady = true }: HeroProps) {
 
       <div
         key={entranceReady ? 'hero-in' : 'hero-hold'}
-        className="relative z-[4] flex flex-col justify-center px-8 py-10 min-[961px]:px-12 min-[961px]:py-20 min-[961px]:pl-20 min-[961px]:pr-16 max-[960px]:px-8 max-[960px]:pb-8 max-[960px]:pt-24"
+        className="pointer-events-none relative z-[4] flex flex-col justify-center px-8 py-10 min-[961px]:px-12 min-[961px]:py-20 min-[961px]:pl-20 min-[961px]:pr-16 max-[960px]:px-8 max-[960px]:pb-8 max-[960px]:pt-24"
       >
         <div
           className={cn(
@@ -150,11 +151,11 @@ export function Hero({ entranceReady = true }: HeroProps) {
           })}
         </div>
 
-        <div className="flex flex-wrap gap-4 max-[960px]:flex-col min-[961px]:flex-row">
+        <div className="pointer-events-auto flex flex-wrap gap-4 max-[960px]:flex-col min-[961px]:flex-row">
           <button
             type="button"
             className={cn(
-              'w-full cursor-pointer border-0 bg-brown px-8 py-3.5 font-sans text-[0.75rem] font-medium tracking-[0.1em] text-cream uppercase transition-colors min-[961px]:w-auto hover:bg-bl',
+              'pointer-events-auto w-full cursor-pointer border-0 bg-brown px-8 py-3.5 font-sans text-[0.75rem] font-medium tracking-[0.1em] text-cream uppercase transition-colors min-[961px]:w-auto hover:bg-bl',
               loadL(motion, 'left'),
             )}
             style={motion ? { animationDelay: '1.15s' } : undefined}
@@ -165,7 +166,7 @@ export function Hero({ entranceReady = true }: HeroProps) {
           <button
             type="button"
             className={cn(
-              'w-full cursor-pointer border border-white/15 bg-transparent px-8 py-3.5 font-sans text-[0.75rem] font-normal tracking-[0.1em] text-sand uppercase transition-all min-[961px]:w-auto hover:border-bl hover:text-bl',
+              'pointer-events-auto w-full cursor-pointer border border-white/15 bg-transparent px-8 py-3.5 font-sans text-[0.75rem] font-normal tracking-[0.1em] text-sand uppercase transition-all min-[961px]:w-auto hover:border-bl hover:text-bl',
               loadL(motion, 'right'),
             )}
             style={motion ? { animationDelay: '1.22s' } : undefined}
@@ -176,7 +177,7 @@ export function Hero({ entranceReady = true }: HeroProps) {
         </div>
       </div>
 
-      <div className="relative z-[4] flex items-center justify-center overflow-hidden px-6 pb-10 pt-4 min-[961px]:px-12 min-[961px]:pb-14 min-[961px]:pt-8 max-[960px]:min-h-[min(38vw,320px)]">
+      <div className="pointer-events-none relative z-[4] flex items-center justify-center overflow-hidden px-6 pb-10 pt-4 min-[961px]:px-12 min-[961px]:pb-14 min-[961px]:pt-8 max-[960px]:min-h-[min(38vw,320px)]">
         <Reveal
           effect="scale"
           delay={100}

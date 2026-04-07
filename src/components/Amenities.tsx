@@ -40,15 +40,22 @@ export function Amenities() {
         </h2>
       </Reveal>
 
-      <div className="mt-12 grid max-[960px]:grid-cols-2 max-[960px]:gap-px min-[961px]:grid-cols-5 min-[961px]:gap-px">
+      <div className="mt-12 grid items-stretch max-[960px]:grid-cols-2 max-[960px]:gap-px min-[961px]:grid-cols-5 min-[961px]:gap-px">
         {data.items.map((item, i) => (
-          <KeyframeCardReveal key={item.name} effect={keyframeRevealEffectAt(i)} delay={i * 50} className="min-w-0">
-            <div className="cursor-default border-b-2 border-transparent bg-sand px-5 py-8 transition-[border-color,background] hover:border-brown hover:bg-cream">
-              <span className="mb-3 flex h-11 w-11 items-center justify-center bg-beige text-[1.15rem] text-brown">
+          <KeyframeCardReveal
+            key={item.name}
+            effect={keyframeRevealEffectAt(i)}
+            delay={i * 50}
+            className="flex h-full min-h-0 min-w-0 flex-col"
+          >
+            <div className="flex h-full min-h-46 cursor-default flex-col border border-b-2 border-brown/25 bg-sand px-5 py-8 transition-[border-color,background] hover:border-brown/55 hover:bg-cream sm:min-h-48">
+              <span className="mb-3 flex h-11 w-11 shrink-0 items-center justify-center bg-beige text-[1.15rem] text-brown">
                 {item.icon}
               </span>
-              <div className="mb-1.5 text-[0.78rem] font-semibold tracking-[0.1em] text-dark uppercase">{item.name}</div>
-              <div className="text-[0.72rem] leading-[1.65] text-[#5c554c]">{item.desc}</div>
+              <div className="mb-1.5 shrink-0 text-[0.78rem] font-semibold tracking-widest text-dark uppercase">
+                {item.name}
+              </div>
+              <div className="flex-1 text-[0.72rem] leading-[1.65] text-[#5c554c]">{item.desc}</div>
             </div>
           </KeyframeCardReveal>
         ))}

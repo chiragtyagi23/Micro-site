@@ -6,7 +6,7 @@
   "tabs": [
     { "id": "bhk3", "label": "3 BHK" },
     { "id": "bhk4", "label": "4 BHK" },
-    { "id": "bhk5", "label": "5 BHK Penthouse" }
+    { "id": "bhk5", "label": "5 BHK" }
   ],
   "panels": {
     "bhk3": {
@@ -17,9 +17,15 @@
         ["3 BHK — Type C (Bay View)", "1,150 Sq.ft.", "16th – 28th", "₹ 3.55 Cr*"],
         ["3 BHK + Study", "1,280 Sq.ft.", "16th – 28th", "₹ 3.90 Cr*"]
       ],
+      "floorPlanImages": [
+        "/floor-plan/3Bhk-type-A.jpg",
+        "/floor-plan/3Bhk-type-B.jpg",
+        "/floor-plan/3Bhk-type-C.jpg",
+        "/floor-plan/3Bhk-type-D.jpg"
+      ],
       "priceLabel": "Starting Price",
       "price": "₹ 2.80 Crore*",
-      "priceNote": "All prices inclusive of GST · *T&C Apply",
+      "priceNote": "All Government Taxes Extra As Applicable · *T&C Apply",
       "planTag": "3 BHK",
       "planInnerModifier": ""
     },
@@ -33,7 +39,7 @@
       ],
       "priceLabel": "Starting Price",
       "price": "₹ 4.20 Crore*",
-      "priceNote": "All prices inclusive of GST · *T&C Apply",
+      "priceNote": "All Government Taxes Extra As Applicable · *T&C Apply",
       "planTag": "4 BHK",
       "planInnerModifier": "75"
     },

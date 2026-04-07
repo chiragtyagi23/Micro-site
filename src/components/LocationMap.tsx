@@ -1,3 +1,4 @@
+import { Fragment, useState } from 'react'
 import { useSiteSection } from '../lib/siteApi'
 import { cn } from '../lib/cn'
 import { Reveal } from './Reveal'
@@ -16,6 +17,7 @@ type LocationPayload = {
 
 export function LocationMap() {
   const { data, error } = useSiteSection<LocationPayload>('VITE_LOCATION_API_URL', '/demo-api/location.json')
+  const [showDistances, setShowDistances] = useState(false)
 
   if (error) {
     return (
@@ -28,6 +30,11 @@ export function LocationMap() {
   if (!data) {
     return <section className="min-h-[400px] bg-sand px-6" id="location" aria-busy="true" />
   }
+
+  const distancesTitle = (() => {
+    const label = data.pinLabel?.trim()
+    return label ? `${label} — Connectivity` : 'Connectivity'
+  })()
 
   return (
     <section className="bg-sand px-6 py-16 min-[961px]:px-12 min-[961px]:py-20" id="location">
@@ -79,18 +86,28 @@ export function LocationMap() {
             </div>
           </div>
 
-          <div className="absolute top-6 right-6 flex flex-col gap-2 bg-dark/90 p-4">
-            {data.distances.map((d) => (
-              <div key={d.label} className="flex justify-between gap-8 text-[0.7rem]">
-                <span className="text-[#b8aea4]">{d.label}</span>
-                <span className="font-medium text-bl">{d.value}</span>
-              </div>
-            ))}
+          <div className="absolute top-6 right-6 z-10">
+            <button
+              type="button"
+              className={cn(
+                'rounded-full border border-white/12 bg-dark/80 px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-sand shadow-sm backdrop-blur-sm transition-colors',
+                'hover:bg-dark/90 hover:border-white/18',
+                'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream/70',
+              )}
+              aria-expanded={showDistances}
+              aria-controls="location-connectivity"
+              onClick={() => setShowDistances((v) => !v)}
+            >
+              {showDistances ? 'Hide Connectivity' : 'Show Connectivity'}
+            </button>
           </div>
 
-          <div className="absolute bottom-6 left-6 flex flex-col gap-2 bg-dark/90 p-4">
+          <div className="absolute bottom-6 left-6 flex flex-col gap-2.5 bg-dark/90 p-4 backdrop-blur-sm">
             {data.legend.map((leg) => (
-              <div key={leg.label} className="flex items-center gap-3 text-[0.68rem] text-[#c9c0b6]">
+              <div
+                key={leg.label}
+                className="flex items-center gap-3 text-[0.8125rem] font-semibold leading-snug text-[#c9c0b6]"
+              >
                 <div
                   className={cn(
                     'h-2 w-2 shrink-0 rounded-full',
@@ -105,6 +122,31 @@ export function LocationMap() {
           </div>
         </div>
       </Reveal>
+
+      <div
+        id="location-connectivity"
+        className={cn(
+          'mt-6 overflow-hidden rounded-2xl border border-border bg-cream/70 shadow-sm backdrop-blur-sm transition-[max-height,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.32,1)]',
+          showDistances ? 'max-h-[520px] opacity-100' : 'max-h-0 opacity-0',
+        )}
+        aria-hidden={!showDistances}
+      >
+        <div className="flex flex-col gap-3 px-5 py-5 min-[961px]:px-6">
+          <div className="flex items-baseline justify-between gap-4">
+            <div className="font-display text-[1.2rem] font-normal text-dark">{distancesTitle}</div>
+            <div className="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-brown">Drive time</div>
+          </div>
+
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-2 text-[0.9rem] leading-snug">
+            {data.distances.map((d) => (
+              <Fragment key={d.label}>
+                <span className="min-w-0 font-semibold text-[#3d3832]">{d.label}</span>
+                <span className="text-right font-bold tabular-nums tracking-wide text-brown">{d.value}</span>
+              </Fragment>
+            ))}
+          </div>
+        </div>
+      </div>
     </section>
   )
 }

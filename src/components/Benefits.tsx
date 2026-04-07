@@ -90,16 +90,18 @@ export function Benefits() {
         <Reveal effect="scale" delay={120} className="min-w-0">
           <div
             className={cn(
-              'relative flex aspect-[4/3] w-full min-h-0 items-center justify-center overflow-hidden bg-[#141210] max-[960px]:max-h-[260px] min-[961px]:aspect-[3/2] min-[961px]:max-h-[min(36vw,280px)]',
+              'relative flex aspect-[4/3] w-full min-h-0 items-stretch justify-center overflow-hidden bg-[#141210] max-[960px]:max-h-[260px] min-[961px]:aspect-[3/2] min-[961px]:max-h-[min(36vw,280px)]',
               hasBg && 'bg-transparent',
             )}
           >
-            <div className="relative z-[2] grid w-4/5 grid-cols-2 gap-px [&>.reveal]:min-w-0">
+            <div className="relative z-[2] mx-auto grid h-full min-h-0 w-4/5 max-w-full grid-cols-2 grid-rows-2 gap-px [&>.reveal]:min-h-0 [&>.reveal]:min-w-0">
               {data.stats.map((s, i) => (
-                <Reveal key={s.label} effect="fade" delay={200 + i * 90}>
-                  <div className="border border-white/[0.07] bg-[rgba(22,20,18,0.82)] px-4 py-6 text-center backdrop-blur-md">
-                    <span className="font-display text-2xl font-normal text-bl">{s.value}</span>
-                    <div className="mt-1 text-[0.62rem] tracking-[0.12em] text-[#c4b8a8] uppercase">{s.label}</div>
+                <Reveal key={s.label} effect="fade" delay={200 + i * 90} className="flex min-h-0 min-w-0 flex-col">
+                  <div className="flex h-full min-h-0 flex-col items-center justify-center border border-white/[0.07] bg-[rgba(22,20,18,0.82)] px-4 py-5 text-center backdrop-blur-md">
+                    <span className="font-display text-2xl font-normal tabular-nums text-bl">{s.value}</span>
+                    <div className="mt-1.5 max-w-[11rem] text-[0.62rem] leading-snug tracking-[0.12em] text-[#c4b8a8] uppercase">
+                      {s.label}
+                    </div>
                   </div>
                 </Reveal>
               ))}

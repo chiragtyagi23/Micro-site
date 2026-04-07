@@ -95,8 +95,11 @@ export function Gallery() {
               className={cn(
                 'relative flex min-h-0 min-w-0 items-center justify-center overflow-hidden bg-beige [&_.slider-dots]:bottom-11',
                 placement,
-                isFour && i === 0 && 'max-[960px]:min-h-[min(72vw,300px)]',
-                isFour && i === 3 && 'max-[960px]:min-h-[min(56vw,280px)]',
+                /* Mobile: every tile needs min-height — ImageSlider is absolute and does not stretch the row. */
+                isFour &&
+                  (i === 0
+                    ? 'max-[960px]:min-h-[min(68vw,300px)]'
+                    : 'max-[960px]:min-h-[min(52vw,240px)]'),
                 !isFour && 'max-[960px]:min-h-[min(52vw,220px)]',
                 cell.imageFit === 'contain' && 'bg-beige',
               )}

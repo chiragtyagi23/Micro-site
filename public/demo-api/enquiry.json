@@ -28,7 +28,7 @@
         { "value": "", "label": "Select Type" },
         { "value": "3", "label": "3 BHK (950 – 1,280 Sq.ft.)" },
         { "value": "4", "label": "4 BHK (1,750 – 2,250 Sq.ft.)" },
-        { "value": "5", "label": "5 BHK Penthouse (3,200 – 3,800 Sq.ft.)" }
+        { "value": "5", "label": "5 BHK (3,200 – 3,800 Sq.ft.)" }
       ]
     },
     "budgetField": {
